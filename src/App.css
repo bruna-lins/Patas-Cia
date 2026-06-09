@@ -1,0 +1,422 @@
+/* ───────────────────────────────────────────────────────────────
+   App.css — estilos próprios do projeto.
+   Conceito-chave: o PrimeReact entrega a ESTRUTURA e o COMPORTAMENTO
+   dos componentes (Button, Card, Tag...). Aqui ajustamos a APARÊNCIA
+   para casar com a identidade visual "Patas & Cia" (paleta verde +
+   tons creme), usando variáveis CSS (--brand-...) reaproveitadas em
+   várias regras — assim, para trocar uma cor da marca, basta editar
+   um único lugar.
+   ─────────────────────────────────────────────────────────────── */
+
+:root {
+  /* 1: Paleta de cores da marca, extraída do design de referência. */
+  --brand-green: #5f7a60; /* verde principal: botões, destaques, ícones */
+  --brand-green-dark: #44594a; /* verde mais escuro: hover, faixa "Crie sua conta" */
+  --brand-green-soft: #e3e9df; /* verde bem claro: fundo de selos (Tag) e ícones suaves */
+  --brand-cream: #f3efe4; /* creme: fundo das seções claras (hero, "por que nós") */
+  --brand-text: #2f2f2a; /* texto principal (quase preto, levemente esverdeado) */
+  --brand-text-soft: #5b5b54; /* texto secundário (parágrafos) */
+}
+
+/* 2: Remove o limite de largura do template padrão do Vite (#root tinha
+   `width: 1126px` no index.css) — nosso layout deve ocupar a tela toda. */
+#root {
+  width: 100%;
+  max-width: 100%;
+  border-inline: none;
+  text-align: left;
+}
+
+/* ───────────────── HEADER ───────────────── */
+
+.header-surface {
+  background: var(--brand-cream);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  /* 17: Sombra sutil — some quando o cabeçalho está no topo da página
+     (encostado no fundo, mesma cor) e passa a se destacar visualmente
+     assim que o conteúdo das seções desliza por baixo dele durante a
+     rolagem (graças ao `position: sticky` aplicado no Header.jsx). */
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* 3: Círculo verde com o ícone de coração — a "logomarca" da Patas & Cia. */
+.logo-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--brand-green);
+  color: #fff;
+  font-size: 14px;
+}
+
+.logo-text {
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--brand-text);
+}
+
+.logo-amp {
+  color: var(--brand-text-soft);
+  font-weight: 400;
+}
+
+.nav-link {
+  color: var(--brand-text-soft);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.nav-link:hover {
+  color: var(--brand-text);
+}
+
+/* ───────────────── BOTÕES E SELOS REUTILIZÁVEIS ─────────────────
+   Estas três classes (btn-brand, btn-outline-soft, tag-*) aparecem
+   em vários componentes (Header, Hero, Services). Centralizá-las
+   aqui evita repetir a mesma definição de cor em três arquivos. */
+
+/* 4: Sobrescreve o fundo/borda padrão do <Button> do PrimeReact pela
+   cor verde da marca. `!important` é necessário porque o tema do
+   PrimeReact aplica suas próprias cores com uma especificidade alta —
+   é o "preço" de customizar cores fora da paleta pronta do tema. */
+.btn-brand.p-button {
+  background: var(--brand-green) !important;
+  border-color: var(--brand-green) !important;
+  color: #fff !important;
+}
+
+.btn-brand.p-button:hover {
+  background: var(--brand-green-dark) !important;
+  border-color: var(--brand-green-dark) !important;
+}
+
+/* 5: Botão "outlined" com contorno suave — usado em ações secundárias
+   sobre fundo claro (ex: "Ver serviços" ao lado do CTA principal). */
+.btn-outline-soft.p-button {
+  color: var(--brand-text) !important;
+  border-color: rgba(0, 0, 0, 0.15) !important;
+  background: #fff !important;
+}
+
+.btn-outline-soft.p-button:hover {
+  background: var(--brand-cream) !important;
+}
+
+/* 6: Selo (Tag) com fundo verde claro — usado no badge do Hero
+   ("Cuidado que começa no carinho"). */
+.tag-soft.p-tag {
+  background: var(--brand-green-soft) !important;
+  color: var(--brand-green-dark) !important;
+  font-weight: 500;
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+}
+
+/* 7: Selo neutro — usado como "categoria" sobre as imagens dos
+   cartões de serviço (ex: "Clínica", "Estética"). Fundo claro
+   semi-transparente para ficar legível em qualquer foto de fundo. */
+.tag-neutral.p-tag {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  background: rgba(255, 255, 255, 0.85) !important;
+  color: var(--brand-text) !important;
+  font-weight: 500;
+  border-radius: 999px;
+}
+
+/* 8: Botão estilo "link" com seta — reutilizado em "Começar agora →"
+   e "Saiba mais →". `gap` aproxima o ícone do texto. */
+.link-arrow.p-button {
+  color: var(--brand-text) !important;
+  padding: 0;
+  font-weight: 500;
+  gap: 0.4rem;
+}
+
+/* ───────────────── HERO ───────────────── */
+
+.hero-section {
+  background: var(--brand-cream);
+}
+
+.hero-title {
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  line-height: 1.1;
+  font-weight: 700;
+  color: var(--brand-text);
+  margin: 0 0 1.25rem;
+}
+
+.hero-highlight {
+  color: var(--brand-green);
+}
+
+.hero-subtitle {
+  color: var(--brand-text-soft);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  max-width: 32rem;
+  margin: 0 0 2rem;
+}
+
+.stat-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--brand-text);
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: var(--brand-text-soft);
+}
+
+/* 9: Container da imagem do Hero. `position: relative` é o que permite
+   que o cartão flutuante (`.hero-floating-card`, com `position: absolute`)
+   seja posicionado EM RELAÇÃO a este elemento — e não à página inteira. */
+.hero-image-wrapper {
+  position: relative;
+}
+
+/* 10: Placeholder retangular no lugar da foto real (cão + gato).
+   `aspect-ratio` mantém a proporção 4:3 em qualquer largura de tela —
+   assim o layout não "pula" quando a imagem definitiva for adicionada. */
+.hero-image-placeholder {
+  aspect-ratio: 4 / 3;
+  border-radius: 1.5rem;
+  background: linear-gradient(135deg, #ded9c9, #c9d2c4);
+}
+
+.hero-image-icon {
+  font-size: 3rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* 11: Cartão flutuante "Próxima consulta". `!important` sobrescreve a
+   sombra/borda padrão do <Card> do PrimeReact com valores próprios,
+   e `position: absolute` o "ancora" no canto inferior esquerdo da
+   imagem (relativo a `.hero-image-wrapper`, citado acima). */
+.hero-floating-card.p-card {
+  position: absolute;
+  bottom: -1.25rem;
+  left: -1rem;
+  max-width: 16rem;
+  border-radius: 1rem !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12) !important;
+}
+
+.hero-floating-card .p-card-body {
+  padding: 0.75rem 1rem !important;
+}
+
+.avatar-soft.p-avatar {
+  background: var(--brand-green-soft) !important;
+  color: var(--brand-green-dark) !important;
+}
+
+.floating-card-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--brand-text);
+}
+
+.floating-card-subtitle {
+  font-size: 0.8rem;
+  color: var(--brand-text-soft);
+}
+
+/* ───────────────── SERVICES ("Três serviços, um único cuidado") ───────────────── */
+
+.services-section {
+  background: var(--brand-green-soft);
+}
+
+.section-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--brand-green-dark);
+  margin: 0 0 0.4rem;
+}
+
+.section-title {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 700;
+  color: var(--brand-text);
+  margin: 0;
+}
+
+/* 12: `overflow: hidden` é essencial aqui: sem ele, os cantos
+   arredondados do cartão "cortariam" de forma errada a imagem do
+   placeholder, que tem cantos retos e fica colada na borda do Card. */
+.service-card.p-card {
+  border-radius: 1rem !important;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05) !important;
+}
+
+.service-card .p-card-body {
+  padding: 1.25rem !important;
+}
+
+.service-card-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: linear-gradient(135deg, #cdd6c8, #ece6d8);
+}
+
+.service-card-icon {
+  font-size: 2.25rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.service-card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--brand-text);
+  margin: 0 0 0.5rem;
+}
+
+.service-card-description {
+  font-size: 0.92rem;
+  color: var(--brand-text-soft);
+  line-height: 1.5;
+  margin: 0 0 1rem;
+}
+
+.service-card-link.p-button {
+  font-size: 0.92rem;
+}
+
+/* ───────────────── WHY US ("Por que a Patas & Cia") ───────────────── */
+
+.why-us-section {
+  background: var(--brand-cream);
+}
+
+/* 13: Cartão "manual" dos diferenciais — uma <div> com fundo branco,
+   borda suave e cantos arredondados. Como o conteúdo é simples
+   (ícone + título + texto, sem imagem de cabeçalho), não precisamos
+   da estrutura mais pesada do <Card> do PrimeReact: HTML + CSS
+   utilitário já entrega o resultado com menos código. */
+.differential-card {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 1rem;
+  padding: 1.5rem;
+}
+
+.differential-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--brand-text);
+  margin: 0 0 0.4rem;
+}
+
+.differential-description {
+  font-size: 0.9rem;
+  color: var(--brand-text-soft);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ───────────────── CTA BANNER ("Crie sua conta...") ───────────────── */
+
+.cta-banner-surface {
+  background: var(--brand-cream);
+}
+
+/* 14: A faixa verde em si. `border-radius` arredonda os 4 cantos —
+   diferente das seções de fundo cheio (que ocupam a largura toda),
+   esta é uma "ilha" de destaque dentro da página, por isso a cor
+   contrastante (--brand-green-dark) chama mais atenção. */
+.cta-banner {
+  background: var(--brand-green-dark);
+  border-radius: 1.5rem;
+  padding: 3rem;
+  color: #fff;
+}
+
+.cta-title {
+  font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 1rem;
+  color: #fff;
+}
+
+.cta-subtitle {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 28rem;
+  margin: 0;
+}
+
+/* 15: O cartão branco "flutua" sobre o fundo verde escuro. `margin-left:
+   auto` (dentro de uma coluna que ocupa 50% da largura) empurra o
+   cartão para a direita em telas grandes, reproduzindo o layout do
+   design de referência. Em telas pequenas, a coluna já ocupa 100% e
+   o cartão fica centralizado naturalmente. */
+.cta-card.p-card {
+  max-width: 26rem;
+  margin-left: auto;
+  border-radius: 1rem !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18) !important;
+}
+
+.cta-card .p-card-title {
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+}
+
+.cta-card-text {
+  font-size: 0.92rem;
+  color: var(--brand-text-soft);
+  line-height: 1.5;
+  margin: 0 0 1.25rem;
+}
+
+.cta-card-link {
+  display: block;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--brand-text-soft);
+  text-decoration: none;
+}
+
+.cta-card-link:hover {
+  color: var(--brand-text);
+}
+
+/* ───────────────── FOOTER ───────────────── */
+
+.footer-surface {
+  background: var(--brand-cream);
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* 16: Versão menor do "selo circular" do Header — reaproveitamos a
+   classe `.logo-badge` (cor de fundo, formato) e só sobrescrevemos
+   o tamanho aqui, em vez de duplicar todas as propriedades. */
+.logo-badge-sm {
+  width: 24px;
+  height: 24px;
+  font-size: 11px;
+}
+
+.footer-copy {
+  font-size: 0.85rem;
+  color: var(--brand-text-soft);
+}
+
+.footer-link {
+  font-size: 0.85rem;
+  color: var(--brand-text-soft);
+  text-decoration: none;
+}
+
+.footer-link:hover {
+  color: var(--brand-text);
+}
